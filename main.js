@@ -26,3 +26,69 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+// =========================================
+// NAVEGAÇÃO ON TIC - MENUS SUSPENSOS
+// =========================================
+
+document.querySelectorAll(".dropdown-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const dropdown = button.closest(".nav-dropdown");
+        const estavaAberto = dropdown.classList.contains("open");
+
+        document.querySelectorAll(".nav-dropdown").forEach(item => {
+            item.classList.remove("open");
+
+            const btn = item.querySelector(".dropdown-btn");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+        });
+
+        if (!estavaAberto) {
+            dropdown.classList.add("open");
+            button.setAttribute("aria-expanded", "true");
+        }
+
+    });
+
+});
+
+
+// Fechar menus ao clicar fora
+
+document.addEventListener("click", event => {
+
+    if (!event.target.closest(".nav-dropdown")) {
+
+        document.querySelectorAll(".nav-dropdown").forEach(item => {
+
+            item.classList.remove("open");
+
+            const button = item.querySelector(".dropdown-btn");
+            if (button) button.setAttribute("aria-expanded", "false");
+
+        });
+
+    }
+
+});
+
+
+// Fechar menus com Escape
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        document.querySelectorAll(".nav-dropdown").forEach(item => {
+
+            item.classList.remove("open");
+
+            const button = item.querySelector(".dropdown-btn");
+            if (button) button.setAttribute("aria-expanded", "false");
+
+        });
+
+    }
+
+});
